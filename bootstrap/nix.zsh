@@ -24,8 +24,6 @@ _dotfiles_nix_bootstrap() {
     if ! source "$nix_init_script"; then
       print -u2 '[dotfiles] warning: failed to source the nix initialization script'
     fi
-  else
-    print -u2 '[dotfiles] warning: no supported nix initialization script was found'
   fi
 
   if ! nix_command="$(whence -p nix 2>/dev/null)"; then
