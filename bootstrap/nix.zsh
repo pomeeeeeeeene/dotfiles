@@ -15,26 +15,27 @@ resolve_nix_init_script() {
   return 1
 }
 
-resolve_nix_command() {
-  whence -p nix 2>/dev/null
-}
-
 if nix_init_script="$(resolve_nix_init_script)"; then
   if ! source "$nix_init_script"; then
-    print -u2 '[dotfiles] error: failed to source the nix initialization script'
-    return 0
+    print -u2 '[dotfiles] warning: failed to source the nix initialization script'
   fi
-elif ! command -v nix >/dev/null 2>&1; then
-  print -u2 '[dotfiles] error: nix initialization script not found and nix command is not available'
-  print -u2 '[dotfiles] Install Nix using the official installation guide:'
-  print -u2 '  https://nix.dev/install-nix'
+else
+  print -u2 '[dotfiles] warning: no supported nix initialization script was found'
+fi
+
+if ! nix_command="$(whence -p nix 2>/dev/null)"; then
+  if [[ -n "$nix_init_script" ]]; then
+    print -u2 '[dotfiles] error: nix command is unavailable after initialization'
+  else
+    print -u2 '[dotfiles] error: nix command is not available'
+    print -u2 '[dotfiles] If Nix is not installed, see:'
+    print -u2 '  https://nix.dev/install-nix'
+  fi
   return 0
 fi
 
-if ! command -v nix >/dev/null 2>&1; then
-  print -u2 '[dotfiles] error: nix command is not available after initialization'
-elif ! nix --version >/dev/null 2>&1; then
+if ! nix_version="$("$nix_command" --version 2>/dev/null)"; then
   print -u2 '[dotfiles] error: nix command exists but cannot be executed'
 elif [[ "${DOTFILES_NIX_VERBOSE:-0}" == 1 ]]; then
-  print "[dotfiles] $(nix --version)"
+  print "[dotfiles] $nix_version"
 fi
