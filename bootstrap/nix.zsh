@@ -1,4 +1,4 @@
-resolve_nix_init_script() {
+_dotfiles_nix_resolve_init_script() {
   local candidate
   local -a candidates=(
     '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
@@ -15,12 +15,12 @@ resolve_nix_init_script() {
   return 1
 }
 
-_dotfiles_nix_bootstrap() {
+_dotfiles_nix_initialize_shell() {
   local nix_init_script
   local nix_command
   local nix_version
 
-  if nix_init_script="$(resolve_nix_init_script)"; then
+  if nix_init_script="$(_dotfiles_nix_resolve_init_script)"; then
     if ! source "$nix_init_script"; then
       print -u2 '[dotfiles] warning: failed to source the nix initialization script'
     fi
@@ -44,6 +44,6 @@ _dotfiles_nix_bootstrap() {
   fi
 }
 
-_dotfiles_nix_bootstrap
-unfunction _dotfiles_nix_bootstrap
-unfunction resolve_nix_init_script
+_dotfiles_nix_initialize_shell
+unfunction _dotfiles_nix_initialize_shell
+unfunction _dotfiles_nix_resolve_init_script
