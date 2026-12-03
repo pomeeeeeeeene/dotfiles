@@ -17,7 +17,6 @@ _dotfiles_nix_resolve_init_script() {
 
 _dotfiles_nix_initialize_shell() {
   local nix_init_script
-  local nix_command
 
   if nix_init_script="$(_dotfiles_nix_resolve_init_script)"; then
     if ! source "$nix_init_script"; then
@@ -25,7 +24,7 @@ _dotfiles_nix_initialize_shell() {
     fi
   fi
 
-  if ! nix_command="$(whence -p nix 2>/dev/null)"; then
+  if ! whence -p nix >/dev/null 2>&1; then
     if [[ -n "$nix_init_script" ]]; then
       print -u2 '[dotfiles] error: nix command is unavailable after initialization'
     else
