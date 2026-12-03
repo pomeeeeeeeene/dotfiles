@@ -1,13 +1,14 @@
 STOW ?= stow
 HOME_DIR ?= $(HOME)
 
-.PHONY: stow unstow install-fast-syntax-highlighting stow-bin stow-ghostty stow-kak stow-yazi unstow-bin unstow-ghostty unstow-kak unstow-yazi
+.PHONY: stow unstow install-fast-syntax-highlighting stow-bin stow-ghostty stow-kak stow-nix stow-yazi unstow-bin unstow-ghostty unstow-kak unstow-nix unstow-yazi
 
 stow:
 	$(MAKE) stow-bin
 	$(MAKE) install-fast-syntax-highlighting
 	$(MAKE) stow-ghostty
 	$(MAKE) stow-kak
+	$(MAKE) stow-nix
 	$(STOW) tmux
 	$(MAKE) stow-yazi
 
@@ -15,6 +16,7 @@ unstow:
 	$(MAKE) unstow-bin
 	$(MAKE) unstow-ghostty
 	$(MAKE) unstow-kak
+	$(MAKE) unstow-nix
 	$(STOW) -D tmux
 	$(MAKE) unstow-yazi
 
@@ -41,6 +43,12 @@ stow-kak:
 
 unstow-kak:
 	$(STOW) -D -t $(HOME_DIR)/.config/kak kak
+
+stow-nix:
+	$(STOW) -t $(HOME_DIR) nix
+
+unstow-nix:
+	$(STOW) -D -t $(HOME_DIR) nix
 
 stow-yazi:
 	install -d $(HOME_DIR)/.config/yazi
