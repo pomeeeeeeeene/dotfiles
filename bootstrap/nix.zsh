@@ -15,6 +15,19 @@ resolve_nix_init_script() {
   return 1
 }
 
+resolve_nix_command() {
+  local command_path
+
+  command_path="$(whence -p nix 2>/dev/null)" || return 1
+
+  if [[ -x "$command_path" ]]; then
+    print -r -- "$command_path"
+    return 0
+  fi
+
+  return 1
+}
+
 if nix_init_script="$(resolve_nix_init_script)"; then
   if ! source "$nix_init_script"; then
     print -u2 '[dotfiles] error: failed to source the nix initialization script'
