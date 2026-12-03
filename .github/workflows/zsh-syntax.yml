@@ -1,0 +1,26 @@
+name: Check Zsh syntax
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  zsh-syntax:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Zsh syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          while IFS= read -r -d '' file; do
+            case "${file##*/}" in
+              .zshenv|.zprofile|.zshrc|.zlogin|.zlogout|*.zsh)
+                echo "checking: $file"
+                zsh -n "$file"
+                ;;
+            esac
+          done < <(git ls-files -z)
