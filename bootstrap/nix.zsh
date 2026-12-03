@@ -16,16 +16,7 @@ resolve_nix_init_script() {
 }
 
 resolve_nix_command() {
-  local command_path
-
-  command_path="$(whence -p nix 2>/dev/null)" || return 1
-
-  if [[ -x "$command_path" ]]; then
-    print -r -- "$command_path"
-    return 0
-  fi
-
-  return 1
+  whence -p nix 2>/dev/null
 }
 
 if nix_init_script="$(resolve_nix_init_script)"; then
