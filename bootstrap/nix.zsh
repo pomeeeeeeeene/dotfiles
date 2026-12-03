@@ -18,7 +18,6 @@ _dotfiles_nix_resolve_init_script() {
 _dotfiles_nix_initialize_shell() {
   local nix_init_script
   local nix_command
-  local nix_version
 
   if nix_init_script="$(_dotfiles_nix_resolve_init_script)"; then
     if ! source "$nix_init_script"; then
@@ -35,12 +34,6 @@ _dotfiles_nix_initialize_shell() {
       print -u2 '  https://nix.dev/install-nix'
     fi
     return 0
-  fi
-
-  if ! nix_version="$("$nix_command" --version 2>/dev/null)"; then
-    print -u2 '[dotfiles] error: nix command exists but cannot be executed'
-  elif [[ "${DOTFILES_NIX_VERBOSE:-0}" == 1 ]]; then
-    print "[dotfiles] $nix_version"
   fi
 }
 
