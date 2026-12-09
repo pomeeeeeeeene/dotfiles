@@ -12,6 +12,10 @@
     homeConfigurations = {
       aarch64-darwin = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+
+        modules = [
+          ./home-manager/default.nix
+        ];
       };
   };
 };
