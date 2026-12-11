@@ -18,11 +18,11 @@
             home.username = builtins.getEnv "USER";
             home.homeDirectory = builtins.getEnv "HOME";
             home.stateVersion = "26.11";
-          };
+          }
 
           ./home-manager/default.nix
         ];
       };
     };
   };
-};
+}
