@@ -28,6 +28,8 @@ let
         throw "Rust toolchain version conflict: NIX=${cfg.version}, rust-toolchain.toml=${fileVersion}"
       else if cfg.version != null then
         cfg.version
+      else if fileVersion != null then
+        fileVersion
       else
         "stable";
 
