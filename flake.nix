@@ -6,10 +6,17 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager }: {
+  outputs = { self, nixpkgs, home-manager, rust-overlay }: {
     lib.mkEnvironment = import ./environments;
+
+    overlays.rust = rust-overlay.overlays.default;
 
     homeConfigurations = {
       aarch64-darwin = home-manager.lib.homeManagerConfiguration {
