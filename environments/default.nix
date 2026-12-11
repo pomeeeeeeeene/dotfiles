@@ -14,6 +14,7 @@ let
 
     modules = [
       ./core
+      ./languages
     ] ++ modules;
   };
 
