@@ -9,6 +9,8 @@
   };
 
   outputs = { self, nixpkgs, home-manager }: {
+    lib.mkEnvironment = import ./environments;
+
     homeConfigurations = {
       aarch64-darwin = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.aarch64-darwin;
