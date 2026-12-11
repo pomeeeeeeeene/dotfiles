@@ -14,7 +14,10 @@ use_environment() {
     return 1
   fi
 
-  log_status "Dotfiles root: $dotfiles_root"
-  log_status "Project root: $project_root"
-  log_status "Languages: $*"
+  use nix \
+    "$dotfiles_root/environments/integrations/direnv/environment.nix" \
+    --impure \
+    --argstr dotfilesRoot "$dotfiles_root" \
+    --argstr projectRoot "$project_root" \
+    --argstr languages "$*"
 }
