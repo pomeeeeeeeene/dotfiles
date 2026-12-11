@@ -14,7 +14,9 @@
   };
 
   outputs = { self, nixpkgs, home-manager, rust-overlay }: {
-    lib.mkEnvironment = import ./environments;
+    lib.mkEnvironment = import ./environments {
+      rustOverlay = rust-overlay.overlays.default;
+    };
 
     overlays.rust = rust-overlay.overlays.default;
 

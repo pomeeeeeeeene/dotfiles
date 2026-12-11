@@ -1,3 +1,5 @@
+{ rustOverlay }:
+
 {
   pkgs,
   projectRoot,
@@ -9,7 +11,7 @@ let
 
   evaluated = lib.evalModules {
     specialArgs = {
-      inherit pkgs projectRoot;
+      inherit pkgs projectRoot rustOverlay;
     };
 
     modules = [
