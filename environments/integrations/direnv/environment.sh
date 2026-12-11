@@ -14,6 +14,13 @@ use_environment() {
     return 1
   fi
 
+  watch_file "$dotfiles_root/flake.nix"
+  watch_file "$dotfles_root/flake.nix"
+  watch_file "$project_root/rust-toolchain.toml"
+
+  nix_direnv_manual_reload
+  nix_direnv_disallow_fallback
+
   use nix \
     "$dotfiles_root/environments/integrations/direnv/environment.nix" \
     --impure \
