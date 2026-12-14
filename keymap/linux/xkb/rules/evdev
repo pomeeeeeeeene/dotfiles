@@ -1,5 +1,0 @@
-! include %S/evdev
-
-! option = symbols
-
-custom:dotfiles = +dotfiles(basic)
